@@ -1,4 +1,5 @@
-import { TAB_COLORS } from './i18n.js';
+import { TAB_COLORS, FLAGS } from './i18n.js';
+import { hasFlag } from './data.js';
 
 function firstPhone(phone) {
   if (!phone) return null;
@@ -20,6 +21,7 @@ export default function ProgramCard({ p, t, compact, active, onFocus, onHover })
   const address = p.location ? p.location.address : (p.scope === 'regional' && /^\d/.test(p.address || '') ? p.address : null);
   const serves = p.zipsComplete ? p.zips.join(', ') : t.areas[p.area];
   const color = TAB_COLORS[p.tab];
+  const flags = FLAGS.filter((f) => hasFlag(p, f));
 
   return (
     <article
@@ -34,7 +36,13 @@ export default function ProgramCard({ p, t, compact, active, onFocus, onHover })
       ) : (
         <h3>{p.name}</h3>
       )}
+      {flags.length > 0 && (
+        <ul className="flag-pills">
+          {flags.map((f) => <li key={f} className={`flag-pill ${f}`}>{t.flags[f]}</li>)}
+        </ul>
+      )}
       {address && <p className="addr">{address}</p>}
+      {!address && p.mailingAddress && <p className="addr muted">{t.mailing}: {p.mailingAddress}</p>}
       {p.multipleLocations && <p className="muted small">{t.multipleLocations}</p>}
       {!compact && <p className="muted small">{t.serves}: {serves}</p>}
       {compact && p.zipsComplete && <p className="muted small">{t.serves}: {serves}</p>}

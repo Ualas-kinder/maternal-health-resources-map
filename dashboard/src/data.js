@@ -18,6 +18,11 @@ export async function loadData() {
   return { programs: list, locations: programs.locations, zips, zipIndex };
 }
 
+// Does program p carry flag f (one of FLAGS in i18n.js)? "fees" is the inverse of the sheet's Free Resources.
+export function hasFlag(p, f) {
+  return f === 'fees' ? p.free === false : p[f] === true;
+}
+
 // Does program p serve ZIP code z (whose county info is zinfo, or undefined if outside the Houston area)?
 export function servesZip(p, z, zinfo) {
   if (p.area === 'us' || p.area === 'texas') return true;
