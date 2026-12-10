@@ -1,0 +1,33 @@
+{
+  "_readme": "Manual fixes applied on top of the spreadsheet by build_data.py. 'programs' is keyed by program id (slug of the name); any field set here replaces the spreadsheet value. 'locations' is keyed by street address: set lat/lng to place a pin by hand, or confirmed: true to clear needsReview.",
+  "programs": {
+    "_hcph": "Spreadsheet says 111 Fannin St; HCPH main office is 1111 Fannin St (typo, decided 2026-12-10).",
+    "black-maternal-health-at-harris-county-public-health": { "address": "1111 Fannin St, Houston, TX 77002" },
+    "healthy-start-program": { "address": "1111 Fannin St, Houston, TX 77002" },
+    "maternal-and-child-health-program-harris-county-public-health": { "address": "1111 Fannin St, Houston, TX 77002" },
+    "maternal-mental-health-at-harris-county-public-health": { "address": "1111 Fannin St, Houston, TX 77002" },
+
+    "_multiple": "The spreadsheet dropped the '(multiple locations)' notes; keep the 'Multiple locations - see website' line.",
+    "bakerripley": { "multipleLocations": true },
+    "l-i-f-e-houston": { "multipleLocations": true },
+    "harris-health-same-day-clinics": { "multipleLocations": true },
+    "legacy-community-health": { "multipleLocations": true },
+
+    "_zips": "These programs serve only the ZIPs listed in the spreadsheet (carried over from the previous map data).",
+    "memorial-assistance-ministries-mam": { "zipsComplete": true },
+    "st-austin-center": { "zipsComplete": true },
+    "target-hunger": { "zipsComplete": true },
+    "tejano-center": { "zipsComplete": true },
+    "uh-health-family-care-center": { "zipsComplete": true },
+    "hope-clinics": { "zipsComplete": true },
+    "community-family-centers-cfc": { "zipsComplete": true },
+    "houston-health-department-healthy-families-houston": { "zipsComplete": true },
+    "ryde-houston": { "zipsComplete": true }
+  },
+  "locations": {
+    "_an-nisa": "Address adopted by the team in the new spreadsheet (was awaiting confirmation in LOCATION_REVIEW.md).",
+    "7100 Regency Square Blvd #290, Houston, TX 77036": { "confirmed": true },
+    "_mi-familia": "Geocoders don't know 'US 290 Frontage Rd'; pin from the same address as 13831 Northwest Fwy (US Census geocoder).",
+    "13831 US 290 Frontage Rd, Suite 325, Houston, TX 77040": { "lat": 29.853692, "lng": -95.51481, "note": "census: 13831 NORTHWEST FWY, HOUSTON, TX, 77040" }
+  }
+}

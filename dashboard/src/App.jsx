@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, useCallback } from 'react';
 import Map, { Source, Layer, Popup, NavigationControl } from 'react-map-gl/maplibre';
-import { loadData, servesZip } from './data.js';
-import { getStrings, initialLang, TABS, TAB_COLORS } from './i18n.js';
+import { loadData, servesZip, hasFlag } from './data.js';
+import { getStrings, initialLang, TABS, TAB_COLORS, FLAGS } from './i18n.js';
 import ProgramCard from './ProgramCard.jsx';
 
 // Houston's outer loop (Beltway 8 / Sam Houston Tollway) plus a margin, fit to any screen size
@@ -14,6 +14,8 @@ export default function App() {
   const t = getStrings(lang);
   const [data, setData] = useState(null);
   const [activeTabs, setActiveTabs] = useState([]); // empty = all
+  const [activeFlags, setActiveFlags] = useState([]); // all selected flags must match
+  const [moreOpen, setMoreOpen] = useState(false);
   const [zipInput, setZipInput] = useState('');
   const [zip, setZip] = useState('');
   const [hoverLoc, setHoverLoc] = useState(null);
@@ -37,8 +39,9 @@ export default function App() {
   const visible = useMemo(() => {
     if (!data) return [];
     return data.programs.filter((p) =>
-      (activeTabs.length === 0 || activeTabs.includes(p.tab)) && (!zip || servesZip(p, zip, zinfo)));
-  }, [data, activeTabs, zip, zinfo]);
+      (activeTabs.length === 0 || activeTabs.includes(p.tab)) && activeFlags.every((f) => hasFlag(p, f))
+      && (!zip || servesZip(p, zip, zinfo)));
+  }, [data, activeTabs, activeFlags, zip, zinfo]);
 
   const groups = useMemo(() => {
     const by = (a, b) => a.name.localeCompare(b.name);
@@ -151,6 +154,9 @@ export default function App() {
   const clearZip = () => { setZip(''); setZipInput(''); resetView(); };
   const resetView = () => { setPinnedLoc(null); mapRef.current?.fitBounds(OUTER_LOOP, { padding: 40, duration: 800 }); };
   const toggleTab = (tab) => setActiveTabs((cur) => (cur.includes(tab) ? cur.filter((x) => x !== tab) : [...cur, tab]));
+  const toggleFlag = (f) => setActiveFlags((cur) => (cur.includes(f) ? cur.filter((x) => x !== f) : [...cur, f]));
+  const clearFilters = () => { setActiveTabs([]); setActiveFlags([]); };
+  const filterCount = activeTabs.length + activeFlags.length;
 
   // ---- render -------------------------------------------------------------
   const total = visible.length;
@@ -184,6 +190,25 @@ export default function App() {
               <span className="dot" />{t.tabs[tab]}
             </button>
           ))}
+          <span className="more-wrap">
+            <button className={`chip more ${activeFlags.length ? 'on' : ''}`} aria-expanded={moreOpen} onClick={() => setMoreOpen(!moreOpen)}>
+              {t.moreFilters}{activeFlags.length > 0 && <span className="filter-count">{activeFlags.length}</span>} <span aria-hidden="true">▾</span>
+            </button>
+            {moreOpen && (
+              <>
+                <div className="filter-backdrop clear" onClick={() => setMoreOpen(false)} />
+                <div className="more-menu" role="group" aria-label={t.showOnly}>
+                  <div className="filter-head">{t.showOnly}</div>
+                  <FlagRows t={t} active={activeFlags} toggle={toggleFlag} />
+                </div>
+              </>
+            )}
+          </span>
+          {activeFlags.map((f) => (
+            <button key={f} className="chip flag-chip" aria-label={t.removeFilter(t.flags[f])} onClick={() => toggleFlag(f)}>
+              {t.flags[f]} <span aria-hidden="true">×</span>
+            </button>
+          ))}
         </div>
       </div>
 
@@ -192,15 +217,16 @@ export default function App() {
           <button className={mobileView === 'map' ? 'on' : ''} onClick={() => setMobileView('map')}>{t.showMap}</button>
           <button className={mobileView === 'list' ? 'on' : ''} onClick={() => setMobileView('list')}>{t.showList} · {total}</button>
         </div>
-        <button className={`filter-btn ${activeTabs.length ? 'active' : ''}`} aria-expanded={filterOpen}
+        <button className={`filter-btn ${filterCount ? 'active' : ''}`} aria-expanded={filterOpen}
           onClick={() => setFilterOpen(!filterOpen)}>
           <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M4.5 8h7M7 12h2" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg>
-          {t.types}{activeTabs.length > 0 && <span className="filter-count">{activeTabs.length}</span>}
+          {t.filters}{filterCount > 0 && <span className="filter-count">{filterCount}</span>}
         </button>
         {filterOpen && (
           <>
             <div className="filter-backdrop" onClick={() => setFilterOpen(false)} />
-            <div className="filter-menu" role="group" aria-label={t.types}>
+            <div className="filter-menu" role="group" aria-label={t.filters}>
+              <div className="filter-head">{t.resourceType}</div>
               <button className={`filter-row ${activeTabs.length === 0 ? 'on' : ''}`} aria-pressed={activeTabs.length === 0}
                 onClick={() => setActiveTabs([])}>
                 <span className="check" />{t.allTypes}
@@ -211,7 +237,12 @@ export default function App() {
                   <span className="check" /><span className="dot" />{t.tabs[tab]}
                 </button>
               ))}
-              <button className="filter-done" onClick={() => setFilterOpen(false)}>{t.showResults(total)}</button>
+              <div className="filter-head">{t.showOnly}</div>
+              <FlagRows t={t} active={activeFlags} toggle={toggleFlag} />
+              <div className="filter-actions">
+                <button className="filter-clear" onClick={clearFilters} disabled={!filterCount}>{t.clearAll}</button>
+                <button className="filter-done" onClick={() => setFilterOpen(false)}>{t.showResults(total)}</button>
+              </div>
             </div>
           </>
         )}
@@ -351,4 +382,14 @@ function useMediaQuery(q) {
     return () => mq.removeEventListener('change', on);
   }, [q]);
   return m;
+}
+
+// Checkbox rows for the "Show only" flag filters (mobile filter menu and desktop "More filters" popover)
+function FlagRows({ t, active, toggle }) {
+  return FLAGS.map((f) => (
+    <button key={f} className={`filter-row ${active.includes(f) ? 'on' : ''}`} aria-pressed={active.includes(f)}
+      onClick={() => toggle(f)}>
+      <span className="check" />{t.flags[f]}
+    </button>
+  ));
 }

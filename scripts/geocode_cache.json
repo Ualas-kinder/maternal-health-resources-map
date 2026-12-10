@@ -1,0 +1,130 @@
+{
+  "1000 louisiana st|77002": {
+    "lat": 29.758508,
+    "lng": -95.367602,
+    "source": "census",
+    "matched": "1000 LOUISIANA ST, HOUSTON, TX, 77002"
+  },
+  "1000 main st|77002": {
+    "lat": 29.756945,
+    "lng": -95.365008,
+    "source": "census",
+    "matched": "1000 MAIN ST, HOUSTON, TX, 77002"
+  },
+  "10333 harwin dr|77036": {
+    "lat": 29.716677,
+    "lng": -95.547992,
+    "source": "census",
+    "matched": "10333 HARWIN DR, HOUSTON, TX, 77036"
+  },
+  "1111 fannin st|77002": {
+    "lat": 29.755541,
+    "lng": -95.364675,
+    "source": "census",
+    "matched": "1111 FANNIN ST, HOUSTON, TX, 77002"
+  },
+  "11226 s wilcrest dr|77099": {
+    "lat": 29.658421,
+    "lng": -95.570108,
+    "source": "census",
+    "matched": "11226 WILCREST DR, HOUSTON, TX, 77099"
+  },
+  "13100 northwest fwy|77040": {
+    "lat": 29.845926,
+    "lng": -95.499341,
+    "source": "census",
+    "matched": "13100 NORTHWEST FWY, HOUSTON, TX, 77040"
+  },
+  "13831 us 290 frontage rd|77040": null,
+  "1512 pennsylvania ave|77023": null,
+  "17000 el camino real|77058": {
+    "lat": 29.553082,
+    "lng": -95.11825,
+    "source": "census",
+    "matched": "17000 EL CAMINO REAL, HOUSTON, TX, 77058"
+  },
+  "2403 holcombe blvd|77021": {
+    "lat": 29.705217,
+    "lng": -95.383715,
+    "source": "census",
+    "matched": "2403 HOLCOMBE BLVD, HOUSTON, TX, 77021"
+  },
+  "2814 emile st|77026": {
+    "lat": 29.768497,
+    "lng": -95.324083,
+    "source": "osm",
+    "matched": "Emile Street, Fifth Ward, Houston, Harris County, Texas, 77020, United States"
+  },
+  "3077 el camino st|77054": {
+    "lat": 29.686607,
+    "lng": -95.383073,
+    "source": "census",
+    "matched": "3077 EL CAMINO ST, HOUSTON, TX, 77054"
+  },
+  "3108 washington st|77484": {
+    "lat": 30.05674,
+    "lng": -95.93092,
+    "source": "census",
+    "matched": "3108 WASHINGTON, WALLER, TX, 77484"
+  },
+  "3303 main st|77002": {
+    "lat": 29.740841,
+    "lng": -95.377606,
+    "source": "census",
+    "matched": "3303 MAIN ST, HOUSTON, TX, 77002"
+  },
+  "410 pierce st|": {
+    "lat": 29.752472,
+    "lng": -95.375893,
+    "source": "census",
+    "matched": "410 PIERCE ST, HOUSTON, TX, 77002"
+  },
+  "4349 martin luther king jr blvd|77204": {
+    "lat": 29.711705,
+    "lng": -95.337654,
+    "source": "osm",
+    "matched": "Martin Luther King Jr Boulevard, MacGregor, Houston, Harris County, Texas, 77204, United States"
+  },
+  "4635 southwest fwy|77027": {
+    "lat": 29.729597,
+    "lng": -95.452194,
+    "source": "census",
+    "matched": "4635 SOUTHWEST FWY, HOUSTON, TX, 77027"
+  },
+  "4900 providence st|77020": {
+    "lat": 29.770662,
+    "lng": -95.320727,
+    "source": "census",
+    "matched": "4900 PROVIDENCE ST, HOUSTON, TX, 77020"
+  },
+  "6901 bertner ave|77030": {
+    "lat": 29.705275,
+    "lng": -95.399123,
+    "source": "census",
+    "matched": "6901 BERTNER ST, HOUSTON, TX, 77030"
+  },
+  "8410 lantern point dr|77054": {
+    "lat": 29.684764,
+    "lng": -95.415462,
+    "source": "census",
+    "matched": "8410 LANTERN POINT DR, HOUSTON, TX, 77054"
+  },
+  "8790 hammerly blvd|77080": {
+    "lat": 29.811112,
+    "lng": -95.51079,
+    "source": "census",
+    "matched": "8790 HAMMERLY BLVD, HOUSTON, TX, 77080"
+  },
+  "901 bagby st|77002": {
+    "lat": 29.760724,
+    "lng": -95.369483,
+    "source": "census",
+    "matched": "901 BAGBY ST, HOUSTON, TX, 77002"
+  },
+  "9401 southwest fwy|77074": {
+    "lat": 29.678962,
+    "lng": -95.538039,
+    "source": "census",
+    "matched": "9401 SOUTHWEST FWY, HOUSTON, TX, 77074"
+  }
+}

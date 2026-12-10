@@ -167,6 +167,41 @@ a { color: var(--navy); }
 
 .mobile-toggle { display: none; }
 
+/* card badges (Urgent help, Pregnant people only, ...) */
+.flag-pills { display: flex; flex-wrap: wrap; gap: 4px; list-style: none; margin: 0 0 6px; padding: 0; }
+.flag-pill {
+  font-size: 0.7rem; font-weight: 600; line-height: 1.2; padding: 2px 8px; border-radius: 999px;
+  background: var(--panel); color: var(--slate); border: 1px solid var(--line);
+}
+.flag-pill.urgent { background: #FDECEA; color: #A3271B; border-color: #F5C2BC; }
+
+/* filter groups: headings, "More filters" popover, active-flag chips */
+.filter-head {
+  font-size: 0.7rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--muted); padding: 10px 10px 4px;
+}
+.filter-head + .filter-row { border-top: 0; }
+.filter-menu { max-height: min(70vh, 560px); overflow-y: auto; }
+.filter-actions {
+  display: flex; gap: 8px; position: sticky; bottom: -6px; background: #fff; padding: 6px 0 6px; margin-bottom: -6px;
+}
+.filter-actions .filter-done { flex: 1; margin-top: 0; }
+.filter-clear {
+  border: 1px solid var(--line); background: #fff; color: var(--navy); border-radius: 8px; padding: 11px 14px; font-weight: 600;
+}
+.filter-clear:disabled { color: var(--muted); opacity: .6; }
+.chips { position: relative; }
+.more-wrap { display: inline-flex; }
+.chip.more { color: var(--navy); }
+.chip.more .filter-count { margin-left: 2px; }
+.filter-backdrop.clear { background: transparent; }
+.more-menu {
+  position: absolute; right: 0; top: calc(100% + 6px); z-index: 6; width: 260px; /* right edge of the chips row */
+  background: #fff; border-radius: 12px; box-shadow: 0 8px 28px rgba(0, 32, 91, 0.25); padding: 4px 6px 6px;
+}
+.more-menu .filter-row { padding: 9px 10px; font-size: 0.9rem; }
+.chip.flag-chip { border-color: var(--navy); background: color-mix(in srgb, var(--sky) 25%, #fff); color: var(--ink); font-weight: 600; }
+
 /* phones / narrow embeds */
 @media (max-width: 760px) {
   .topbar { padding: 10px 16px; }

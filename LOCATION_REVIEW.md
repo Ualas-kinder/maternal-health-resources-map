@@ -1,5 +1,9 @@
 # Location Review — Resource Map
 
+> **2026-12-10: superseded.** The map is now built from `MaternalHealthResourceMap_Data.xlsx`. The new sheet adopts
+> the Bo's Place, JFAI and An-Nisa corrections. HCPH moved to 1111 Fannin St. Target Hunger and Brighter Bites are
+> still open. See [`DATA_UPDATE_REVIEW.md`](DATA_UPDATE_REVIEW.md) for current status. The October notes below are kept for history.
+
 **Checked:** 2026-10-12, against each organization's website and Google Maps.
 **Source:** `Community_Resource_Directory_September_Update.xlsx` (sheet "All Programs 9.2").
 **Data file updated:** `dashboard/public/data/programs.json`
