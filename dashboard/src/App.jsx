@@ -4,9 +4,11 @@ import { loadData, servesZip, hasFlag } from './data.js';
 import { getStrings, initialLang, TABS, TAB_COLORS, FLAGS } from './i18n.js';
 import ProgramCard from './ProgramCard.jsx';
 
-// Houston's outer loop (Beltway 8 / Sam Houston Tollway) plus a margin, fit to any screen size
-const OUTER_LOOP = [[-95.66, 29.59], [-95.14, 29.99]];
-const HOUSTON = { bounds: OUTER_LOOP, fitBoundsOptions: { padding: 40 } };
+// Opening view: Houston's outer loop (Beltway 8) widened to take in the sites just outside it
+// (Spring/Kuykendahl to the north, Deer Park to the east, Clear Lake to the south), fit to any screen size.
+// Sites farther out (e.g. Waller) are reached by zooming out, or automatically when a filter matches only them.
+const DEFAULT_VIEW = [[-95.70, 29.53], [-95.09, 30.04]];
+const HOUSTON = { bounds: DEFAULT_VIEW, fitBoundsOptions: { padding: 40 } };
 const MAP_STYLE = 'https://tiles.openfreemap.org/styles/positron';
 
 export default function App() {
@@ -152,7 +154,30 @@ export default function App() {
   };
 
   const clearZip = () => { setZip(''); setZipInput(''); resetView(); };
-  const resetView = () => { setPinnedLoc(null); mapRef.current?.fitBounds(OUTER_LOOP, { padding: 40, duration: 800 }); };
+  const resetView = () => { setPinnedLoc(null); mapRef.current?.fitBounds(DEFAULT_VIEW, { padding: 40, duration: 800 }); };
+
+  // Zoom the map to every place matching the current filters.
+  const fitResults = useCallback(() => {
+    const map = mapRef.current;
+    if (!map || !groups.site.length) return;
+    const lngs = groups.site.map((p) => p.location.lng);
+    const lats = groups.site.map((p) => p.location.lat);
+    map.fitBounds([[Math.min(...lngs), Math.min(...lats)], [Math.max(...lngs), Math.max(...lats)]],
+      { padding: 60, maxZoom: 12, duration: 800 });
+  }, [groups]);
+
+  // When the filters change (or the phone switches to the map) and none of the matching places are in view,
+  // zoom out to them, so a filter whose results are all outside the current view doesn't look empty.
+  const filterKey = `${activeTabs.join()}|${activeFlags.join()}|${mobileView}`;
+  const lastFilterKey = useRef(filterKey);
+  useEffect(() => {
+    if (filterKey === lastFilterKey.current) return; // not on first load
+    lastFilterKey.current = filterKey;
+    const map = mapRef.current;
+    if (!map || !groups.site.length || !map.getContainer().offsetWidth) return; // map hidden (phone list view)
+    const view = map.getBounds();
+    if (!groups.site.some((p) => view.contains([p.location.lng, p.location.lat]))) fitResults();
+  }, [filterKey, groups, fitResults]);
   const toggleTab = (tab) => setActiveTabs((cur) => (cur.includes(tab) ? cur.filter((x) => x !== tab) : [...cur, tab]));
   const toggleFlag = (f) => setActiveFlags((cur) => (cur.includes(f) ? cur.filter((x) => x !== f) : [...cur, f]));
   const clearFilters = () => { setActiveTabs([]); setActiveFlags([]); };
@@ -260,7 +285,7 @@ export default function App() {
             onClick={onClick}
             onLoad={(e) => {
               e.target.resize(); // container may not have had its final size when the map was created
-              e.target.fitBounds(OUTER_LOOP, { padding: 40, duration: 0 });
+              e.target.fitBounds(DEFAULT_VIEW, { padding: 40, duration: 0 });
               setBounds(e.target.getBounds());
             }}
             onMoveEnd={(e) => setBounds(e.target.getBounds())}
@@ -362,7 +387,11 @@ export default function App() {
               inView.length ? inView.map((p) => (
                 <ProgramCard key={p.id} p={p} t={t} active={activeLoc === p.location.id}
                   onFocus={() => focusProgram(p)} onHover={(q) => setHoverLoc(q ? q.location.id : null)} />
-              )) : <p className="muted pad">{groups.site.length ? t.noneInView : t.noResults}</p>
+              )) : groups.site.length ? (
+                <p className="muted pad">{t.noneInView}{' '}
+                  <button className="link-btn" onClick={fitResults}>{t.showAllOnMap(groups.site.length)}</button>
+                </p>
+              ) : <p className="muted pad">{t.noResults}</p>
             )}
             {listTab === 'regional' && groups.regional.map((p) => <ProgramCard key={p.id} p={p} t={t} />)}
             {listTab === 'everywhere' && groups.everywhere.map((p) => <ProgramCard key={p.id} p={p} t={t} />)}
